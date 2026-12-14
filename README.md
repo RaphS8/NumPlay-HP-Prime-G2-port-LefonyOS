@@ -68,7 +68,7 @@ platform/lefony/
    # Retro-Go, NumPico, and NumView
    python3 platform/lefony/build_emulators.py
    ```
-5. To install over USB on Windows (using `lefony_app_tool.py` from [RaphS8/Lefony-Prime-G2-128OOB](https://github.com/RaphS8/Lefony-Prime-G2-128OOB)):
+5. To install over USB on Windows (using `lefony_app_tool.py` from [RaphS8/Lefony-Prime-G2-128oob](https://github.com/RaphS8/Lefony-Prime-G2-128oob)):
    ```bash
    export LEFONY_TOOLS_DIR=/path/to/lefony-prime-g2-128oob/tools
    python3 platform/lefony/batch_build_install.py --install-only --version 1.0.1
