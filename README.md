@@ -40,7 +40,7 @@ platform/lefony/
 - **Lefony SDK** (`src/lefony/sdk` from the Lefony source tree) + `arm-none-eabi-gcc` + `make` + `openssl` + Python 3.10+.
 - **HP Prime G2 running Lefony OS**:
   - Small games (< 1 MiB) work on stock Lefony OS.
-  - Large asset games (*Hollow Knight*, *Celeste*, *Subway Surfers*, *Doom*, *FNAF*, etc.) and fast non-blocking saves require the companion **[Lefony-Prime-G2-128OOB](https://github.com/RaphS8/Lefony-Prime-G2-128OOB)** patches (2 MiB code, 6 MiB `.rodata` assets, 128 MiB app storage, and the `AppDocumentStore` fast-save fix).
+  - Large asset games (*Hollow Knight*, *Celeste*, *Subway Surfers*, *Doom*, *FNAF*, etc.) and fast non-blocking saves require the companion **[Lefony-Prime-G2-128oob](https://github.com/RaphS8/Lefony-Prime-G2-128oob)** patches (2 MiB code, 6 MiB `.rodata` assets, 128 MiB app storage, and the `AppDocumentStore` fast-save fix).
 
 ---
 
@@ -68,7 +68,7 @@ platform/lefony/
    # Retro-Go, NumPico, and NumView
    python3 platform/lefony/build_emulators.py
    ```
-5. To install over USB on Windows (using `lefony_app_tool.py` from [RaphS8/Lefony-Prime-G2-128OOB](https://github.com/RaphS8/Lefony-Prime-G2-128OOB)):
+5. To install over USB on Windows (using `lefony_app_tool.py` from [RaphS8/Lefony-Prime-G2-128oob](https://github.com/RaphS8/Lefony-Prime-G2-128oob)):
    ```bash
    export LEFONY_TOOLS_DIR=/path/to/lefony-prime-g2-128oob/tools
    python3 platform/lefony/batch_build_install.py --install-only --version 1.0.1
