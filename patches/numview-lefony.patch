@@ -1,0 +1,43 @@
+diff --git a/games/numview/src/main.c b/games/numview/src/main.c
+--- a/games/numview/src/main.c
++++ b/games/numview/src/main.c
+@@ -29,9 +29,14 @@
+ #ifndef NV_KINDS
+ #define NV_KINDS 7
+ #endif
++#ifdef NP_LEFONY
++extern const uint8_t *nv_lefony_media(uint32_t *out_size);
++static const uint8_t *np_media = NULL;
++#else
+ /* the files (eadk_app_name, the app's name, comes with them), up to the end of their block (media.ld) */
+ extern const uint8_t np_media[] __attribute__((weak));
+ extern const uint8_t np_numview_end[];
++#endif
+ 
+ void np_push(int x, int y, int w, int h, const color_t *px) {
+   eadk_display_push_rect((eadk_rect_t){(uint16_t)x, (uint16_t)y, (uint16_t)w, (uint16_t)h}, px);
+@@ -703,7 +708,11 @@
+     gfx_y0 = y, gfx_y1 = y + STRIP_H;
+     for (int i = 0; i < SCREEN_W * STRIP_H; i++) strip[i] = BLACK;
+     gfx_text_center(&np_font_body, SCREEN_W / 2, 118, "No file in this app", WHITE, 256);
++#ifdef NP_LEFONY
++    gfx_text_center(&np_font_small, SCREEN_W / 2, 138, "USB: push media.nv to numview", gfx_mix(BLACK, WHITE, 20), 256);
++#else
+     gfx_text_center(&np_font_small, SCREEN_W / 2, 138, "Make one in NumPlay Studio", gfx_mix(BLACK, WHITE, 20), 256);
++#endif
+     np_push(0, y, SCREEN_W, STRIP_H, strip);
+   }
+   for (;;) {
+@@ -846,7 +855,12 @@
+   np_app_begin();
+   gfx_buf = strip;
+   down = eadk_keyboard_scan(); /* (keys still down from the home screen wait to be let go) */
++#ifdef NP_LEFONY
++  uint32_t n = 0;
++  np_media = nv_lefony_media(&n);
++#else
+   uint32_t n = np_media ? (uint32_t)((uintptr_t)np_numview_end - (uintptr_t)np_media) : 0;
++#endif
+   const nv_library_t *lib = (const nv_library_t *)np_media;
+   if (n >= sizeof *lib && lib->magic == NV_LIBRARY && lib->version == NV_VERSION && lib->count &&
+       lib->count <= (n - sizeof *lib) / sizeof(nv_entry_t))
